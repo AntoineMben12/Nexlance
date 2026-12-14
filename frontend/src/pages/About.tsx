@@ -1,5 +1,6 @@
 import { ArrowDownRight, ArrowUpRight, Compass, HeartHandshake, Lightbulb, Target } from 'lucide-react';
 import Navbar from '../components/Navbar.js';
+import SEO from '../components/SEO.js';
 import Team from '../components/Team.js';
 import { Reveal, ScrollProgress } from '../components/Reveal.js';
 
@@ -12,6 +13,12 @@ const principles = [
 
 export default function About() {
   return <>
+    <SEO
+      title="About Nexlance | Our Team, Values & Approach"
+      description="Meet Nexlance: a technology company bringing strategy, design and engineering together to build thoughtful digital products and useful software."
+      path="/about"
+      keywords={['about Nexlance', 'software development team', 'technology company', 'digital product engineering']}
+    />
     <ScrollProgress />
     <Navbar />
     <main className="about-page">
