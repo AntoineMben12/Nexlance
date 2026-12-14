@@ -1,5 +1,5 @@
 {
-  "name": "shaderl-frontend",
+  "name": "nexlance-frontend",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "axios": "^1.6.8",
+    "gsap": "^3.14.2",
     "i18next": "^23.16.8",
     "lucide-react": "^0.468.0",
     "react": "^18.2.0",
