@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import Navbar from '../components/Navbar.js';
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, Braces, Check, ChevronDown,
+  ArrowDownRight, ArrowUpRight, Braces, Check, ChevronDown,
   Code2, Layers3, Lightbulb, MonitorSmartphone, Rocket, Send,
   ShieldCheck, Sparkles, Workflow, Zap,
 } from 'lucide-react';
