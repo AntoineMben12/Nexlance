@@ -1,7 +1,7 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import Navbar from '../components/Navbar.js';
 import {
-  ArrowDownRight, ArrowUpRight, Braces, Check, ChevronDown,
+  ArrowDownRight, ArrowUpRight, Braces, Check, ChevronDown, ChevronLeft, ChevronRight,
   Code2, Layers3, Lightbulb, MonitorSmartphone, Rocket, Send,
   ShieldCheck, Sparkles, Workflow, Zap,
 } from 'lucide-react';
@@ -41,7 +41,16 @@ function SectionHeading({ eyebrow, title, accent, description }: { eyebrow: stri
 }
 
 export default function Home() {
+  const servicesTrackRef = useRef<HTMLDivElement>(null);
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
+
+  const scrollServices = (direction: 'prev' | 'next') => {
+    const track = servicesTrackRef.current;
+    if (!track) return;
+    const slide = track.querySelector<HTMLElement>('.service-slide');
+    const distance = slide ? slide.getBoundingClientRect().width + 20 : track.clientWidth;
+    track.scrollBy({ left: direction === 'next' ? distance : -distance, behavior: 'smooth' });
+  };
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
@@ -86,7 +95,7 @@ export default function Home() {
 
         <section className="section services-section" id="services"><div className="container">
           <Reveal><SectionHeading eyebrow="WHAT WE DO" title="Everything you need to" accent="move forward." description="From the first sketch to the final deployment, we bring strategy, design and engineering together to create products that make a difference." /></Reveal>
-          <div className="services-grid">{services.map((service, index) => { const Icon = service.icon; return <Reveal key={service.number} delay={index * 55}><article className="service-card"><div className="service-top"><span className="service-icon"><Icon size={22} strokeWidth={1.7} /></span><span className="service-number">{service.number}</span></div><h3>{service.title}</h3><p>{service.description}</p><div className="service-tags">{service.tags.map(tag => <span key={tag}>{tag}</span>)}</div><a href="#contact" aria-label={`Discuss ${service.title}`} className="service-arrow"><ArrowUpRight size={19} /></a></article></Reveal>; })}</div>
+          <div className="services-carousel-shell"><div className="services-carousel-controls"><span className="services-carousel-hint">EXPLORE OUR CAPABILITIES <i /></span><div className="services-carousel-buttons"><button type="button" aria-label="Previous services" onClick={() => scrollServices('prev')}><ChevronLeft size={19} /></button><button type="button" aria-label="Next services" onClick={() => scrollServices('next')}><ChevronRight size={19} /></button></div></div><div className="services-carousel" ref={servicesTrackRef} aria-label="Our services">{services.map((service, index) => { const Icon = service.icon; return <Reveal key={service.number} delay={index * 55} className="service-slide"><article className="service-card"><div className="service-top"><span className="service-icon"><Icon size={22} strokeWidth={1.7} /></span><span className="service-number">{service.number}</span></div><h3>{service.title}</h3><p>{service.description}</p><div className="service-tags">{service.tags.map(tag => <span key={tag}>{tag}</span>)}</div><a href="#contact" aria-label={`Discuss ${service.title}`} className="service-arrow"><ArrowUpRight size={19} /></a></article></Reveal>; })}</div><div className="services-carousel-footer"><span>01 — 06</span><span>Drag or use arrows to explore</span></div></div>
         </div></section>
 
         <section className="section work-section" id="work"><div className="container">
