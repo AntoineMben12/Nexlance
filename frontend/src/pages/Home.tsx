@@ -18,8 +18,8 @@ const services = [
 ];
 
 const projects = [
-  { number: '01', type: 'Business platform', title: 'BusinessOS', description: 'A unified workspace for managing business operations, customers and digital storefronts.', className: 'project-art--blue', label: 'BUSINESS MANAGEMENT' },
-  { number: '02', type: 'Productivity app', title: 'MWS / DayFlow', description: 'A focused planning experience that brings projects, schedules and personal goals together.', className: 'project-art--light', label: 'PLAN WITH CLARITY' },
+  { number: '01', type: 'Business platform', title: 'BusinessOS', description: 'A unified workspace for managing business operations, customers and digital storefronts.', className: 'project-art--blue', label: 'BUSINESS MANAGEMENT', liveUrl: undefined },
+  { number: '02', type: 'Productivity app', title: 'MWS / DayFlow', description: 'A focused planning experience that brings projects, schedules and personal goals together.', className: 'project-art--light', label: 'PLAN WITH CLARITY', liveUrl: undefined },
   { number: '03', type: 'Restaurant technology', title: 'Restos', description: 'A restaurant management application for handling day-to-day operations.', className: 'project-art--dark', label: 'SMARTER OPERATIONS', liveUrl: 'https://thebaobab-test.vercel.app' },
   { number: '04', type: 'AI-powered application', title: 'ReportForge AI', description: 'An AI-powered application designed to help users create and work with reports.', className: 'project-art--blue', label: 'AI REPORT GENERATION', liveUrl: 'https://report-fg.vercel.app' },
 ];
