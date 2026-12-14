@@ -26,6 +26,20 @@ export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
     }
 
     const context = gsap.context(() => {
+      const parallaxImages = element.querySelectorAll<HTMLElement>('.gsap-parallax');
+      if (parallaxImages.length) {
+        gsap.to(parallaxImages, {
+          yPercent: 12,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: element,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.8,
+          },
+        });
+      }
+
       gsap.fromTo(
         element,
         { autoAlpha: 0, y: 42, filter: 'blur(7px)' },
