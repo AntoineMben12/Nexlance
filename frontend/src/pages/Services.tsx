@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, Code2, Layers3, MonitorSmartphone, Sparkles, Workflow, ShieldCheck } from 'lucide-react';
 import Navbar from '../components/Navbar.js';
+import SEO from '../components/SEO.js';
 import { Reveal, ScrollProgress } from '../components/Reveal.js';
 
 const work = [
@@ -25,6 +26,28 @@ export default function Services() {
   const visibleWork = useMemo(() => filter === 'All work' ? work : work.filter(item => item.category === filter), [filter]);
 
   return <>
+    <SEO
+      title="Our Work & Software Development Services"
+      description="Explore Nexlance projects and capabilities in web applications, mobile app development, UI/UX design, backend engineering, APIs and AI-powered solutions."
+      path="/services"
+      keywords={['software development services', 'web application development', 'mobile app development', 'UI UX design services', 'AI development']}
+      structuredData={{
+        '@type': 'ItemList',
+        name: 'Nexlance services',
+        itemListElement: [
+          'Web development',
+          'Mobile application development',
+          'UI/UX and product design',
+          'Backend development and APIs',
+          'AI-powered solutions',
+          'Maintenance and support'
+        ].map((name, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: { '@type': 'Service', name, provider: { '@id': 'https://nexlance-app.vercel.app/#organization' } }
+        }))
+      }}
+    />
     <ScrollProgress />
     <Navbar />
     <main className="portfolio-page">
