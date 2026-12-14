@@ -238,3 +238,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   .scroll-reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
   .project-art-photo { transition: none !important; }
 }
+
+
+/* What We Do — responsive, snap-scrolling services carousel */
+.services-carousel-shell{margin-top:48px}
+.services-carousel-controls{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.services-carousel-hint{display:flex;align-items:center;gap:10px;color:#8291a3;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1.3px}
+.services-carousel-hint i{display:block;width:34px;height:1px;background:#45cddd}
+.services-carousel-buttons{display:flex;gap:9px}
+.services-carousel-buttons button{display:grid;place-items:center;width:43px;height:43px;border:1px solid #dce5eb;border-radius:50%;background:#fff;color:#12243b;cursor:pointer;transition:background .25s ease,border-color .25s ease,color .25s ease,transform .25s ease}
+.services-carousel-buttons button:hover{transform:translateY(-2px);border-color:#42cfe2;background:#42cfe2;color:#07172a}
+.services-carousel{display:flex;gap:20px;overflow-x:auto;overflow-y:hidden;padding:8px 2px 24px;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.services-carousel::-webkit-scrollbar{display:none}
+.service-slide{flex:0 0 calc((100% - 40px)/3);min-width:0;scroll-snap-align:start}
+.service-slide .service-card{height:100%;min-height:290px}
+.services-carousel-footer{display:flex;justify-content:space-between;align-items:center;padding-top:13px;border-top:1px solid #e2e8ef;color:#8a98a9;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.7px}
+.services-carousel-footer span:first-child{color:#18b8cf}
+@media(max-width:1000px){.service-slide{flex-basis:calc((100% - 20px)/2)}}
+@media(max-width:760px){.services-carousel-shell{margin-top:34px}.service-slide{flex-basis: min(78%, 390px)}.services-carousel{gap:14px;padding-bottom:20px}.service-slide .service-card{min-height:275px}.services-carousel-controls{margin-bottom:12px}}
+@media(max-width:520px){.service-slide{flex-basis:88%}.services-carousel-buttons button{width:39px;height:39px}.services-carousel-footer{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.services-carousel{scroll-behavior:auto}.services-carousel-buttons button{transition:none}}
