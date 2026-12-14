@@ -361,3 +361,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @media(max-width:760px){.about-hero{padding:135px 0 70px}.about-hero-grid{grid-template-columns:1fr;gap:35px}.about-hero h1{font-size:clamp(46px,9vw,65px);letter-spacing:-3px}.about-hero-visual{min-height:330px}.about-story-grid{grid-template-columns:1fr;gap:25px}.about-principles-grid{gap:11px}.about-principle{min-height:205px}.about-cta{padding:75px 0}}
 @media(max-width:520px){.about-hero{padding-top:120px}.about-hero h1{font-size:46px}.about-hero-visual{min-height:270px}.about-principles-grid{grid-template-columns:1fr}.about-principle{min-height:unset}.about-principle h3{margin-top:20px}.about-cta h2{font-size:42px}}
 
+
+
+/* WhatsApp contact shortcut stacked above the primary navigation CTA */
+.nav-actions{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:142px}
+.nav-whatsapp{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:27px;padding:4px 10px;border:1px solid rgba(37,190,112,.25);border-radius:7px;background:#e9fbf1;color:#12834b;font-size:10px;font-weight:700;transition:background .2s ease,transform .2s ease,border-color .2s ease}
+.nav-whatsapp:hover{transform:translateY(-1px);border-color:#25b96f;background:#d9f8e6}
+.nav-actions .nav-cta{justify-content:center;min-height:32px;padding:7px 12px}
+@media(max-width:760px){
+  .nav-actions{min-width:0;gap:4px;margin-left:auto;margin-right:7px}
+  .nav-whatsapp{min-height:25px;padding:3px 8px;font-size:9px;gap:5px}
+  .nav-actions .nav-cta{min-height:29px;padding:6px 9px;font-size:10px;gap:7px}
+}
+@media(max-width:380px){
+  .nav-actions{margin-right:4px}
+  .nav-whatsapp{font-size:8px;padding-inline:6px}
+  .nav-actions .nav-cta{font-size:9px;padding-inline:7px}
+}
