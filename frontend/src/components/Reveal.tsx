@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import './Motion.css';
 
 interface RevealProps {
@@ -8,14 +8,14 @@ interface RevealProps {
 }
 
 export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
+  const elementRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const element = document.querySelector<HTMLElement>(`[data-reveal-id="${id}"]`);
+    const element = elementRef.current;
     if (!element) return;
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion || !('IntersectionObserver' in window)) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
       setVisible(true);
       return;
     }
@@ -23,7 +23,7 @@ export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         setVisible(true);
-        observer.disconnect();
+        observer.unobserve(element);
       }
     }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' });
 
@@ -31,16 +31,10 @@ export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
     return () => observer.disconnect();
   }, []);
 
-  const id = useState(() => `reveal-${Math.random().toString(36).slice(2)}`)[0];
   const style = { '--reveal-delay': `${delay}ms` } as CSSProperties;
 
   return (
-    <div
-      id={id}
-      data-reveal-id={id}
-      className={`scroll-reveal ${visible ? 'is-visible' : ''} ${className}`.trim()}
-      style={style}
-    >
+    <div ref={elementRef} className={`scroll-reveal ${visible ? 'is-visible' : ''} ${className}`.trim()} style={style}>
       {children}
     </div>
   );
@@ -73,9 +67,7 @@ export function ScrollProgress() {
 
   return (
     <>
-      <div className="scroll-progress" aria-hidden="true">
-        <span style={{ transform: `scaleX(${progress})` }} />
-      </div>
+      <div className="scroll-progress" aria-hidden="true"><span style={{ transform: `scaleX(${progress})` }} /></div>
       <button
         className={`back-to-top ${showTop ? 'back-to-top-visible' : ''}`}
         type="button"
@@ -86,9 +78,7 @@ export function ScrollProgress() {
         })}
         tabIndex={showTop ? 0 : -1}
       >
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 19V5m-7 7 7-7 7 7" />
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7" /></svg>
       </button>
     </>
   );
