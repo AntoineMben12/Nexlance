@@ -7,7 +7,8 @@ import { Reveal, ScrollProgress } from '../components/Reveal.js';
 const work = [
   { number: '01', name: 'BusinessOS', type: 'Business platform', category: 'Web applications', description: 'A unified workspace concept for business owners to manage operations, customers and digital storefronts.', tags: ['SaaS', 'Dashboard', 'E-commerce'], tone: 'blue', image: '/image/Modern%20Developer%20Workspace.png' },
   { number: '02', name: 'MWS / DayFlow', type: 'Productivity app', category: 'Mobile applications', description: 'A focused planning experience bringing projects, schedules, milestones and personal goals together.', tags: ['Productivity', 'Planning', 'Mobile'], tone: 'light', image: '/image/Sleek%20Cyan%20Developer%20Wave%20Background.png' },
-  { number: '03', name: 'Resto Suite', type: 'Restaurant technology', category: 'Web applications', description: 'A connected restaurant management concept for orders, inventory, teams and daily operations.', tags: ['Restaurant tech', 'Operations', 'POS'], tone: 'dark', image: '/image/Modern%20Developer%20Workspace.png' },
+  { number: '03', name: 'Restos', type: 'Restaurant management', category: 'Web applications', description: 'A restaurant management application for handling day-to-day operations.', tags: ['Restaurant tech', 'Orders', 'Management'], tone: 'dark', image: '/image/Modern%20Developer%20Workspace.png', liveUrl: 'https://thebaobab-test.vercel.app' },
+  { number: '04', name: 'ReportForge AI', type: 'AI-powered application', category: 'Web applications', description: 'An AI-powered application designed to help users create and work with reports.', tags: ['Artificial intelligence', 'Reports', 'Web app'], tone: 'blue', image: '/image/Sleek%20Cyan%20Developer%20Wave%20Background.png', liveUrl: 'https://report-fg.vercel.app' },
 ];
 
 const filters = ['All work', 'Web applications', 'Mobile applications', 'UI/UX design'];
@@ -61,14 +62,14 @@ export default function Services() {
 
       <section className="section portfolio-work-section" id="portfolio-grid">
         <div className="container">
-          <Reveal><div className="portfolio-section-heading"><div><span className="eyebrow"><i /> SELECTED PROJECTS</span><h2>Work with <span>purpose.</span></h2><p>A growing collection of digital product work, experiments and solutions.</p></div><span className="portfolio-count">0{visibleWork.length} PROJECTS</span></div></Reveal>
+          <Reveal><div className="portfolio-section-heading"><div><span className="eyebrow"><i /> SELECTED PROJECTS</span><h2>Work with <span>purpose.</span></h2><p>Explore live applications and selected digital product work built by Nexlance.</p></div><span className="portfolio-count">0{visibleWork.length} PROJECTS</span></div></Reveal>
           <div className="portfolio-filters" role="group" aria-label="Filter projects">{filters.map(item => <button key={item} type="button" className={filter === item ? 'portfolio-filter active' : 'portfolio-filter'} onClick={() => setFilter(item)}>{item}</button>)}</div>
           <div className="portfolio-grid">{visibleWork.map((item, index) => <Reveal key={item.number} delay={index * 90}><article className="portfolio-card">
             <div className={`portfolio-art portfolio-art--${item.tone}`}><img src={item.image} alt="" loading="lazy" /><div className="portfolio-art-overlay" /><div className="portfolio-art-top"><span>NEXLANCE / SELECTED WORK</span><span>{item.number}</span></div><div className="portfolio-art-title"><small>{item.type}</small><strong>{item.name}</strong><span>PRODUCT DESIGN + ENGINEERING</span></div><span className="portfolio-art-mark">N<span>.</span></span></div>
-            <div className="portfolio-card-copy"><div><span className="portfolio-category">{item.category}</span><h3>{item.name}</h3><p>{item.description}</p><div className="portfolio-tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div><span className="portfolio-card-number">{item.number}</span></div>
+            <div className="portfolio-card-copy"><div><span className="portfolio-category">{item.category}</span><h3>{item.name}</h3><p>{item.description}</p><div className="portfolio-tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div>{item.liveUrl && <a className="portfolio-live-link" href={item.liveUrl} target="_blank" rel="noopener noreferrer">Visit live app <ArrowUpRight size={16} /></a>}</div><span className="portfolio-card-number">{item.number}</span></div>
           </article></Reveal>)}</div>
           {visibleWork.length === 0 && <p className="portfolio-empty">More projects in this category are coming soon.</p>}
-          <div className="portfolio-disclaimer">Selected work includes product concepts and projects in development. Case studies will be added as each project is ready to share.</div>
+          <div className="portfolio-disclaimer">Some portfolio entries are product concepts or works in progress. Live application links are provided where a public demo is available.</div>
         </div>
       </section>
 
