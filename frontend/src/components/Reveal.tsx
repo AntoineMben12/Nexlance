@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './Motion.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface RevealProps {
   children: ReactNode;
@@ -15,26 +19,44 @@ export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
     const element = elementRef.current;
     if (!element) return;
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
       setVisible(true);
       return;
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setVisible(true);
-        observer.unobserve(element);
-      }
-    }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' });
+    const context = gsap.context(() => {
+      gsap.fromTo(
+        element,
+        { autoAlpha: 0, y: 42, filter: 'blur(7px)' },
+        {
+          autoAlpha: 1,
+          y: 0,
+          filter: 'blur(0px)',
+          duration: 1.05,
+          delay: delay / 1000,
+          ease: 'power3.out',
+          onComplete: () => setVisible(true),
+          scrollTrigger: {
+            trigger: element,
+            start: 'top 88%',
+            once: true,
+          },
+        },
+      );
+    }, element);
 
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
+    return () => context.revert();
+  }, [delay]);
 
   const style = { '--reveal-delay': `${delay}ms` } as CSSProperties;
 
   return (
-    <div ref={elementRef} className={`scroll-reveal ${visible ? 'is-visible' : ''} ${className}`.trim()} style={style}>
+    <div
+      ref={elementRef}
+      className={`scroll-reveal ${visible ? 'is-visible' : ''} ${className}`.trim()}
+      style={style}
+    >
       {children}
     </div>
   );
