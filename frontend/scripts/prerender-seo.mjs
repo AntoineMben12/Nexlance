@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
+import { dirname } from 'node:path';
 
 const dist = new URL('../dist/', import.meta.url);
 const source = await readFile(new URL('index.html', dist), 'utf8');
