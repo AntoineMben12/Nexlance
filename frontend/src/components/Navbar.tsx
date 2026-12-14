@@ -26,7 +26,7 @@ export default function Navbar() {
         <div className="nav-actions">
           <a
             className="nav-whatsapp"
-            href="https://wa.me/237688495234?text=Hello%20Nexlance%2C%20I%27d%20like%20to%20discuss%20a%20project."
+            href="https://wa.me/237675993378?text=Hello%20Nexlance%2C%20I%27d%20like%20to%20discuss%20a%20project."
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with Nexlance on WhatsApp"
