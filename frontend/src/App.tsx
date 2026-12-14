@@ -1,13 +1,7 @@
-import React from 'react'
-import Navbar from './components/Navbar.js'
-import Home from './pages/Home.js'
+import Home from './pages/Home.js';
 
 function App() {
-  return (
-    <>
-      <Home />
-    </>
-  )
+  return <Home />;
 }
 
-export default App
+export default App;
