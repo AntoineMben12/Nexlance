@@ -446,3 +446,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   .nav-actions .nav-cta{min-height:35px;padding-inline:8px;font-size:9px}
   .mobile-menu-toggle{padding:4px}
 }
+
+
+/* Live project links */
+.portfolio-live-link,.project-live-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;color:#079db5;font-size:12px;font-weight:700;text-decoration:none;transition:gap .2s ease,color .2s ease}.portfolio-live-link:hover,.project-live-link:hover{gap:12px;color:#087f96}.portfolio-live-link:focus-visible,.project-live-link:focus-visible{outline:2px solid #13aec6;outline-offset:4px;border-radius:3px}
