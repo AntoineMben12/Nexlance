@@ -1,0 +1,58 @@
+import { useMemo, useState } from 'react';
+import { ArrowDownRight, ArrowUpRight, Code2, Layers3, MonitorSmartphone, Sparkles, Workflow, ShieldCheck } from 'lucide-react';
+import Navbar from '../components/Navbar.js';
+import { Reveal, ScrollProgress } from '../components/Reveal.js';
+
+const work = [
+  { number: '01', name: 'BusinessOS', type: 'Business platform', category: 'Web applications', description: 'A unified workspace concept for business owners to manage operations, customers and digital storefronts.', tags: ['SaaS', 'Dashboard', 'E-commerce'], tone: 'blue', image: '/image/Modern%20Developer%20Workspace.png' },
+  { number: '02', name: 'MWS / DayFlow', type: 'Productivity app', category: 'Mobile applications', description: 'A focused planning experience bringing projects, schedules, milestones and personal goals together.', tags: ['Productivity', 'Planning', 'Mobile'], tone: 'light', image: '/image/Sleek%20Cyan%20Developer%20Wave%20Background.png' },
+  { number: '03', name: 'Resto Suite', type: 'Restaurant technology', category: 'Web applications', description: 'A connected restaurant management concept for orders, inventory, teams and daily operations.', tags: ['Restaurant tech', 'Operations', 'POS'], tone: 'dark', image: '/image/Modern%20Developer%20Workspace.png' },
+];
+
+const filters = ['All work', 'Web applications', 'Mobile applications', 'UI/UX design'];
+
+const capabilities = [
+  { icon: Code2, title: 'Web development', text: 'Websites, platforms and custom applications engineered around your goals.' },
+  { icon: MonitorSmartphone, title: 'Mobile applications', text: 'Useful, intuitive mobile experiences for customers and teams.' },
+  { icon: Layers3, title: 'UI/UX & product design', text: 'Research-led interfaces, prototypes and scalable design systems.' },
+  { icon: Workflow, title: 'Backend & APIs', text: 'Secure services, integrations and dependable application foundations.' },
+  { icon: Sparkles, title: 'AI-powered solutions', text: 'Intelligent features and workflows that make work simpler.' },
+  { icon: ShieldCheck, title: 'Maintenance & support', text: 'Ongoing improvements, optimization and technical care.' },
+];
+
+export default function Services() {
+  const [filter, setFilter] = useState('All work');
+  const visibleWork = useMemo(() => filter === 'All work' ? work : work.filter(item => item.category === filter), [filter]);
+
+  return <>
+    <ScrollProgress />
+    <Navbar />
+    <main className="portfolio-page">
+      <section className="portfolio-hero">
+        <div className="container">
+          <Reveal><span className="eyebrow eyebrow-light"><i /> THE NEXLANCE PORTFOLIO</span><h1>Ideas made <span>tangible.</span></h1><p>Explore selected products and concepts that reflect how we think, design and build. Each one starts with a challenge and a belief that technology can make things better.</p><a className="button button-primary" href="#portfolio-grid">Explore the work <ArrowDownRight size={18} /></a></Reveal>
+          <div className="portfolio-hero-orbit" aria-hidden="true">N<span>.</span></div>
+          <div className="portfolio-hero-note"><span>DESIGN / ENGINEERING / IMPACT</span><strong>Built for what’s next.</strong></div>
+        </div>
+      </section>
+
+      <section className="section portfolio-work-section" id="portfolio-grid">
+        <div className="container">
+          <Reveal><div className="portfolio-section-heading"><div><span className="eyebrow"><i /> SELECTED PROJECTS</span><h2>Work with <span>purpose.</span></h2><p>A growing collection of digital product work, experiments and solutions.</p></div><span className="portfolio-count">0{visibleWork.length} PROJECTS</span></div></Reveal>
+          <div className="portfolio-filters" role="group" aria-label="Filter projects">{filters.map(item => <button key={item} type="button" className={filter === item ? 'portfolio-filter active' : 'portfolio-filter'} onClick={() => setFilter(item)}>{item}</button>)}</div>
+          <div className="portfolio-grid">{visibleWork.map((item, index) => <Reveal key={item.number} delay={index * 90}><article className="portfolio-card">
+            <div className={`portfolio-art portfolio-art--${item.tone}`}><img src={item.image} alt="" loading="lazy" /><div className="portfolio-art-overlay" /><div className="portfolio-art-top"><span>NEXLANCE / SELECTED WORK</span><span>{item.number}</span></div><div className="portfolio-art-title"><small>{item.type}</small><strong>{item.name}</strong><span>PRODUCT DESIGN + ENGINEERING</span></div><span className="portfolio-art-mark">N<span>.</span></span></div>
+            <div className="portfolio-card-copy"><div><span className="portfolio-category">{item.category}</span><h3>{item.name}</h3><p>{item.description}</p><div className="portfolio-tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div><span className="portfolio-card-number">{item.number}</span></div>
+          </article></Reveal>)}</div>
+          {visibleWork.length === 0 && <p className="portfolio-empty">More projects in this category are coming soon.</p>}
+          <div className="portfolio-disclaimer">Selected work includes product concepts and projects in development. Case studies will be added as each project is ready to share.</div>
+        </div>
+      </section>
+
+      <section className="section portfolio-capabilities"><div className="container"><Reveal><span className="eyebrow"><i /> WHAT WE BRING TO THE TABLE</span><h2>From first thought to <span>finished product.</span></h2><p className="portfolio-capabilities-intro">Our teams bring the strategy, creativity and engineering needed to take your next idea forward.</p></Reveal><div className="portfolio-capability-grid">{capabilities.map((item,index)=>{const Icon=item.icon;return <Reveal key={item.title} delay={index*55}><article className="portfolio-capability"><span><Icon size={21}/></span><h3>{item.title}</h3><p>{item.text}</p></article></Reveal>})}</div></div></section>
+
+      <section className="portfolio-cta"><div className="container"><Reveal><span className="eyebrow eyebrow-light"><i /> YOUR IDEA COULD BE NEXT</span><h2>Let’s create something <span>worth sharing.</span></h2><p>Have a challenge, an idea or a product that needs a thoughtful technology partner?</p><a className="button button-primary" href="/#contact">Start a conversation <ArrowUpRight size={18}/></a></Reveal></div></section>
+    </main>
+    <footer className="site-footer"><div className="container footer-inner"><a className="footer-brand" href="/"><span className="brand-symbol">N<span>.</span></span><span>Nexlance<small>BUILD WHAT’S NEXT.</small></span></a><p>Thoughtful technology. Meaningful progress.</p><div className="footer-links"><a href="/">Home</a><a href="/services">Our work</a><a href="/#contact">Contact</a></div><span className="copyright">© {new Date().getFullYear()} Nexlance. All rights reserved.</span></div></footer>
+  </>;
+}
