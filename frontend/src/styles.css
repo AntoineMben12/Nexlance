@@ -739,3 +739,41 @@ body {
     transition: none !important;
   }
 }
+
+/* Micro-interactions for existing cards and controls */
+.services-card-image,
+.team-card img,
+.pricing-card {
+  transition: transform 650ms cubic-bezier(.22, 1, .36, 1), box-shadow 350ms ease;
+}
+
+.services-card:hover .services-card-image {
+  transform: scale(1.045);
+}
+
+.services-card-arrow:active,
+.pagination-arrow:active,
+.pagination-dot:active,
+.services-button:active,
+.pricing-button:active {
+  transform: scale(.96);
+}
+
+a, button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #79d9dc;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
