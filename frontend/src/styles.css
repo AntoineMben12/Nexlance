@@ -258,3 +258,64 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @media(max-width:760px){.services-carousel-shell{margin-top:34px}.service-slide{flex-basis: min(78%, 390px)}.services-carousel{gap:14px;padding-bottom:20px}.service-slide .service-card{min-height:275px}.services-carousel-controls{margin-bottom:12px}}
 @media(max-width:520px){.service-slide{flex-basis:88%}.services-carousel-buttons button{width:39px;height:39px}.services-carousel-footer{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.services-carousel{scroll-behavior:auto}.services-carousel-buttons button{transition:none}}
+
+
+/* Dedicated portfolio / services showcase page */
+.work-heading-actions{display:flex;align-items:center;gap:24px;margin-bottom:8px;flex-wrap:wrap}
+.portfolio-hero{position:relative;overflow:hidden;min-height:490px;padding:170px 0 90px;background:linear-gradient(115deg,#081629 0%,#102c47 58%,#0b1b30 100%);color:#fff}
+.portfolio-hero .container{position:relative;z-index:1}
+.portfolio-hero h1{max-width:760px;margin:24px 0 18px;font-family:Manrope,sans-serif;font-size:clamp(54px,7vw,88px);line-height:1.02;letter-spacing:-5px}
+.portfolio-hero h1 span,.portfolio-section-heading h2 span,.portfolio-capabilities h2 span,.portfolio-cta h2 span{color:#54d6e8}
+.portfolio-hero .container>div>p{max-width:630px;margin:0 0 30px;color:#a8b8c9;font-size:16px;line-height:1.85}
+.portfolio-hero-orbit{position:absolute;right:7%;top:50%;transform:translateY(-50%) rotate(-12deg);font-family:Manrope,sans-serif;font-size:clamp(190px,27vw,360px);font-weight:800;letter-spacing:-35px;line-height:1;color:rgba(140,208,225,.07);pointer-events:none}
+.portfolio-hero-orbit span{color:rgba(84,214,232,.35)}
+.portfolio-hero-note{display:flex;flex-direction:column;gap:9px;margin-top:60px;padding-top:18px;border-top:1px solid rgba(190,220,238,.17)}
+.portfolio-hero-note span{color:#6f91a9;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1.4px}
+.portfolio-hero-note strong{color:#dceaf4;font-family:Manrope,sans-serif;font-size:13px}
+.portfolio-work-section{background:#f7f8fa}
+.portfolio-section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:25px}
+.portfolio-section-heading h2,.portfolio-capabilities h2{margin:18px 0 12px;color:#0a1528;font-family:Manrope,sans-serif;font-size:clamp(38px,5vw,58px);line-height:1.1;letter-spacing:-2.7px}
+.portfolio-section-heading p,.portfolio-capabilities-intro{margin:0;color:#718096;font-size:15px;line-height:1.8}
+.portfolio-count{padding-bottom:8px;color:#13b8cf;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;white-space:nowrap}
+.portfolio-filters{display:flex;gap:9px;flex-wrap:wrap;margin:35px 0 25px}
+.portfolio-filter{padding:10px 15px;border:1px solid #dfe7ed;border-radius:30px;background:#fff;color:#6f7f92;font-size:11px;font-weight:600;cursor:pointer;transition:all .2s ease}
+.portfolio-filter:hover,.portfolio-filter.active{border-color:#42cfe2;background:#e8fafc;color:#0a8296}
+.portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px}
+.portfolio-card{min-width:0}
+.portfolio-art{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:340px;padding:20px;border-radius:13px;overflow:hidden;isolation:isolate;color:#fff;background:#102b45}
+.portfolio-art>img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .5s ease}
+.portfolio-card:hover .portfolio-art>img{transform:scale(1.07);opacity:.48}
+.portfolio-art-overlay{position:absolute;z-index:-1;inset:0;background:linear-gradient(135deg,rgba(5,19,37,.35),rgba(8,38,61,.85))}
+.portfolio-art--light{color:#10233a;background:#d8eef0}
+.portfolio-art--light .portfolio-art-overlay{background:linear-gradient(135deg,rgba(231,250,251,.35),rgba(132,205,214,.78))}
+.portfolio-art--dark .portfolio-art-overlay{background:linear-gradient(135deg,rgba(4,13,27,.55),rgba(12,28,48,.92))}
+.portfolio-art-top{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:1.3px;opacity:.8}
+.portfolio-art-title{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start}
+.portfolio-art-title small,.portfolio-art-title>span{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:1.4px;opacity:.75}
+.portfolio-art-title strong{margin:9px 0 14px;font-family:Manrope,sans-serif;font-size:clamp(34px,4vw,50px);letter-spacing:-2.4px}
+.portfolio-art-mark{position:absolute;right:24px;bottom:22px;font-family:Manrope,sans-serif;font-size:75px;font-weight:800;letter-spacing:-10px;opacity:.13}
+.portfolio-art-mark span{color:#54d6e8}
+.portfolio-card-copy{display:flex;justify-content:space-between;gap:18px;padding:20px 2px 10px}
+.portfolio-card-copy>div{max-width:500px}
+.portfolio-category{color:#13aec6;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.portfolio-card-copy h3{margin:8px 0;color:#10213a;font-family:Manrope,sans-serif;font-size:22px;letter-spacing:-.6px}
+.portfolio-card-copy p{margin:0;color:#718096;font-size:13px;line-height:1.8}
+.portfolio-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.portfolio-tags span{padding:6px 9px;border-radius:4px;background:#eaf0f3;color:#65768a;font-size:9px;font-weight:600}
+.portfolio-card-number{color:#aebbc8;font-family:'DM Mono',monospace;font-size:10px}
+.portfolio-disclaimer{margin-top:38px;padding:16px 18px;border-left:2px solid #42cfe2;background:#eef7f8;color:#718096;font-size:11px;line-height:1.7}
+.portfolio-empty{padding:45px 0;color:#718096;text-align:center}
+.portfolio-capabilities{background:#fff}
+.portfolio-capabilities h2{max-width:720px}
+.portfolio-capabilities-intro{max-width:620px}
+.portfolio-capability-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:42px}
+.portfolio-capability{min-height:190px;padding:24px;border:1px solid #e4eaf0;border-radius:11px;background:#fff;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.portfolio-capability:hover{transform:translateY(-4px);border-color:#a7e8ee;box-shadow:0 16px 35px rgba(13,42,70,.06)}
+.portfolio-capability>span{display:grid;place-items:center;width:42px;height:42px;border-radius:9px;background:#e9fafd;color:#13aec6}
+.portfolio-capability h3{margin:20px 0 8px;color:#10213a;font-family:Manrope,sans-serif;font-size:16px}
+.portfolio-capability p{margin:0;color:#718096;font-size:12px;line-height:1.75}
+.portfolio-cta{padding:90px 0;background:linear-gradient(120deg,#09172a,#102b45);color:#fff}
+.portfolio-cta h2{max-width:760px;margin:20px 0 14px;font-family:Manrope,sans-serif;font-size:clamp(40px,5.5vw,64px);line-height:1.1;letter-spacing:-3px}
+.portfolio-cta p{max-width:580px;margin:0 0 28px;color:#a2b4c6;font-size:14px;line-height:1.8}
+@media(max-width:760px){.work-heading-actions{margin:0;gap:18px}.portfolio-hero{min-height:430px;padding:140px 0 65px}.portfolio-hero h1{font-size:clamp(48px,10vw,70px);letter-spacing:-3px}.portfolio-hero .container>div>p{font-size:14px}.portfolio-hero-orbit{right:-6%;font-size:230px}.portfolio-section-heading{align-items:flex-start;flex-direction:column}.portfolio-count{padding:0}.portfolio-grid{grid-template-columns:1fr;gap:22px}.portfolio-art{min-height:300px}.portfolio-capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portfolio-cta{padding:75px 0}}
+@media(max-width:520px){.portfolio-hero{padding-top:125px}.portfolio-hero h1{font-size:47px}.portfolio-filters{gap:7px;margin:27px 0 20px}.portfolio-filter{padding:9px 12px;font-size:10px}.portfolio-art{min-height:265px;padding:16px}.portfolio-card-copy h3{font-size:20px}.portfolio-capability-grid{grid-template-columns:1fr}.portfolio-capability{min-height:unset}.portfolio-cta h2{font-size:42px}}
