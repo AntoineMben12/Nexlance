@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react';
 import Navbar from '../components/Navbar.js';
+import SEO from '../components/SEO.js';
 import {
   ArrowDownRight, ArrowUpRight, Braces, Check, ChevronDown, ChevronLeft, ChevronRight,
   Code2, Layers3, Lightbulb, MonitorSmartphone, Rocket, Send,
@@ -65,6 +66,21 @@ export default function Home() {
 
   return (
     <>
+      <SEO
+        title="Web Development, Custom Software & AI Solutions"
+        description="Nexlance helps ambitious businesses grow with professional website development, custom software, mobile apps, UI/UX design, backend APIs and AI-powered solutions."
+        path="/"
+        keywords={['web development company', 'custom software development', 'mobile app development', 'AI solutions', 'UI UX design', 'backend API development']}
+        structuredData={{
+          '@type': 'ProfessionalService',
+          '@id': 'https://nexlance-app.vercel.app/#professional-service',
+          name: 'Nexlance',
+          url: 'https://nexlance-app.vercel.app/',
+          email: 'hello@nexlance.com',
+          description: 'Software engineering, web development, mobile applications, UI/UX design and AI-powered solutions.',
+          serviceType: ['Web development', 'Custom software development', 'Mobile app development', 'UI/UX design', 'AI solutions', 'Backend API development']
+        }}
+      />
       <ScrollProgress />
       <Navbar />
       <main>
