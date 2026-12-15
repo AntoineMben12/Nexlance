@@ -450,3 +450,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 /* Live project links */
 .portfolio-live-link,.project-live-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;color:#079db5;font-size:12px;font-weight:700;text-decoration:none;transition:gap .2s ease,color .2s ease}.portfolio-live-link:hover,.project-live-link:hover{gap:12px;color:#087f96}.portfolio-live-link:focus-visible,.project-live-link:focus-visible{outline:2px solid #13aec6;outline-offset:4px;border-radius:3px}
+
+
+/* Footer social media icons */
+.footer-socials{display:flex;align-items:center;gap:10px}.footer-socials a{display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(169,184,200,.2);border-radius:50%;color:#a9b8c8;transition:color .2s ease,border-color .2s ease,background .2s ease,transform .2s ease}.footer-socials a:hover{color:#5bd8e7;border-color:#5bd8e7;background:rgba(91,216,231,.08);transform:translateY(-3px)}.footer-socials svg{width:17px;height:17px;display:block}.footer-socials a:focus-visible{outline:2px solid #5bd8e7;outline-offset:3px}
+@media(max-width:760px){.footer-socials{width:100%;justify-content:flex-start}}
