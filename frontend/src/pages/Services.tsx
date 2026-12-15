@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, Code2, Layers3, MonitorSmartphone, Sparkles, Workflow, ShieldCheck } from 'lucide-react';
+import { Facebook, Instagram, ArrowDownRight, ArrowUpRight, Code2, Layers3, MonitorSmartphone, Sparkles, Workflow, ShieldCheck } from 'lucide-react';
 import Navbar from '../components/Navbar.js';
 import SEO from '../components/SEO.js';
 import { Reveal, ScrollProgress } from '../components/Reveal.js';
@@ -77,6 +77,6 @@ export default function Services() {
 
       <section className="portfolio-cta"><div className="container"><Reveal><span className="eyebrow eyebrow-light"><i /> YOUR IDEA COULD BE NEXT</span><h2>Let’s create something <span>worth sharing.</span></h2><p>Have a challenge, an idea or a product that needs a thoughtful technology partner?</p><a className="button button-primary" href="/#contact">Start a conversation <ArrowUpRight size={18}/></a></Reveal></div></section>
     </main>
-    <footer className="site-footer"><div className="container footer-inner"><a className="footer-brand" href="/"><span className="brand-symbol">N<span>.</span></span><span>Nexlance<small>BUILD WHAT’S NEXT.</small></span></a><p>Thoughtful technology. Meaningful progress.</p><div className="footer-links"><a href="/">Home</a><a href="/services">Our work</a><a href="/#contact">Contact</a></div><span className="copyright">© {new Date().getFullYear()} Nexlance. All rights reserved.</span></div></footer>
+    <footer className="site-footer"><div className="container footer-inner"><a className="footer-brand" href="/"><span className="brand-symbol">N<span>.</span></span><span>Nexlance<small>BUILD WHAT’S NEXT.</small></span></a><p>Thoughtful technology. Meaningful progress.</p><div className="footer-links"><a href="/">Home</a><a href="/services">Our work</a><a href="/#contact">Contact</a></div><div className="footer-socials" aria-label="Nexlance social media"><a href="#" aria-label="Facebook" title="Facebook"><Facebook size={17} /></a><a href="#" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.6 7.1a6.7 6.7 0 0 1-4.1-1.4v8.1a6.1 6.1 0 1 1-6.1-6.1c.4 0 .8 0 1.2.1v3.2a3 3 0 1 0 1.8 2.8V2.5h3.1c.2 2.1 1.8 3.8 4.1 4.1v.5Z"/></svg></a><a href="#" aria-label="Instagram" title="Instagram"><Instagram size={17} /></a><a href="#" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.6 22H2.4l7.3-8.4L1.9 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg></a></div><span className="copyright">© {new Date().getFullYear()} Nexlance. All rights reserved.</span></div></footer>
   </>;
 }
